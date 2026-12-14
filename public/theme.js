@@ -1,0 +1,9 @@
+// runs before first paint so there's no flashbang in dark mode
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('ptn-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
