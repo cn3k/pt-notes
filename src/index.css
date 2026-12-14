@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import './prose.css';
+
+/* sidebar kicks in at 881px, table of contents at 1181px */
+@theme {
+  --breakpoint-nav: 55.0625rem;
+  --breakpoint-toc: 73.8125rem;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+/* colors live in CSS variables, so switching themes is free */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-link: var(--link);
+  --color-danger: var(--c-danger);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #13161d;
+  --surface: #1a1e27;
+  --raised: #212632;
+  --line: #2b3140;
+  --text: #dfe3ea;
+  --muted: #8f98a8;
+  --accent: #f04e74;
+  --accent-soft: color-mix(in srgb, #f04e74 14%, #13161d);
+  --link: #86b4ff;
+  --code-bg: #171b23;
+  --inline-code-bg: #232937;
+  --h-kw: #ff8fb7; --h-str: #a6e3a1; --h-num: #f9c784; --h-com: #6f7a8c;
+  --h-fn: #8ab4ff; --h-var: #cdb6ff; --h-attr: #7fd8e0;
+  --c-note: #6aa6ff; --c-tip: #4ccf8b; --c-important: #a58bff;
+  --c-warning: #f0b33d; --c-danger: #ff5f6d; --c-finding: #ff6b9a;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fbfbfd;
+  --surface: #f2f4f8;
+  --raised: #ffffff;
+  --line: #dde1ea;
+  --text: #1b1f29;
+  --muted: #5f6a7c;
+  --accent: #f04e74;
+  --accent-soft: color-mix(in srgb, #f04e74 9%, #fbfbfd);
+  --link: #1f5fd6;
+  --code-bg: #f3f5f9;
+  --inline-code-bg: #eaedf3;
+  --h-kw: #b5175c; --h-str: #1f7a3a; --h-num: #a85b00; --h-com: #7a8494;
+  --h-fn: #1f5fd6; --h-var: #6b3fc4; --h-attr: #0a7d8c;
+  --c-note: #2563d6; --c-tip: #15803d; --c-important: #6d3fd1;
+  --c-warning: #a86400; --c-danger: #cc2233; --c-finding: #d1215f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  a { color: var(--link); }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+}

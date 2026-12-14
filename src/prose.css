@@ -1,0 +1,115 @@
+/* styles for the HTML markdown-it spits out, the rest is plain tailwind in the components */
+@layer components {
+  .copy {
+    @apply flex-none cursor-pointer whitespace-nowrap rounded-[7px] border border-line bg-surface px-[0.7rem] py-1 text-[0.8rem] leading-[1.4] text-muted;
+  }
+  .copy:hover { @apply border-muted text-fg; }
+
+  .prose { overflow-wrap: break-word; }
+  .prose p, .prose ul, .prose ol, .prose .code, .prose .table-wrap, .prose .callout, .prose blockquote, .prose img { margin: 1rem 0; }
+  .prose > :first-child { margin-top: 0; }
+
+  .prose h2, .prose h3, .prose h4 {
+    position: relative;
+    scroll-margin-top: 4.5rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+  .prose h2 { font-size: 1.65rem; margin: 2.8rem 0 0.9rem; }
+  .prose h3 { font-size: 1.28rem; margin: 2.1rem 0 0.7rem; }
+  .prose h4 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
+  .prose .anchor {
+    @apply ml-2 font-normal text-muted no-underline opacity-0 transition-opacity;
+  }
+  .prose :is(h2, h3, h4):hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
+
+  .prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .prose a.external::after { content: '\2197'; font-size: 0.8em; margin-left: 0.15em; display: inline-block; text-decoration: none; }
+  .prose a.anchor, .prose a.header-anchor { text-decoration: none; }
+  .prose .broken-link { @apply text-danger; text-decoration: line-through; }
+
+  .prose ul { list-style: disc; padding-left: 1.5rem; }
+  .prose ol { list-style: decimal; padding-left: 1.5rem; }
+  .prose li { margin: 0.3rem 0; }
+  .prose li > ul, .prose li > ol { margin: 0.3rem 0; }
+  .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; height: 0; }
+  .prose img { display: inline-block; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  .prose strong { font-weight: 600; }
+  .prose :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--inline-code-bg);
+    padding: 0.12em 0.4em;
+    border-radius: 5px;
+  }
+  .prose blockquote { padding: 0.1rem 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+  .prose blockquote p { margin: 0.6rem 0; }
+
+  /* tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+  .prose th, .prose td { text-align: left; padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose th { background: var(--surface); font-weight: 600; white-space: nowrap; }
+  .prose tr:last-child td { border-bottom: 0; }
+
+  /* code blocks */
+  .code { border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); overflow: hidden; }
+  .code-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+    border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  .code-lang { font: 500 0.75rem var(--font-mono); color: var(--muted); }
+  .code-title { font-size: 0.8rem; color: var(--text); }
+  .code-head .copy { margin-left: auto; padding: 0.15rem 0.6rem; }
+  .code pre { margin: 0; padding: 0.9rem 1rem; overflow-x: auto; tab-size: 4; }
+  .code pre code { font: 0.85rem/1.65 var(--font-mono); background: none; padding: 0; color: var(--text); }
+  .code .prompt { color: var(--accent); user-select: none; -webkit-user-select: none; }
+  .code .out { color: var(--muted); }
+
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag, .hljs-type { color: var(--h-kw); }
+  .hljs-string, .hljs-regexp, .hljs-addition { color: var(--h-str); }
+  .hljs-number, .hljs-symbol, .hljs-bullet { color: var(--h-num); }
+  .hljs-comment, .hljs-quote, .hljs-meta { color: var(--h-com); font-style: italic; }
+  .hljs-title, .hljs-section, .hljs-built_in, .hljs-name { color: var(--h-fn); }
+  .hljs-variable, .hljs-template-variable, .hljs-params { color: var(--h-var); }
+  .hljs-attr, .hljs-attribute, .hljs-selector-class, .hljs-selector-id { color: var(--h-attr); }
+  .hljs-deletion { color: var(--c-danger); }
+
+  /* callouts */
+  .callout {
+    --c: var(--c-note);
+    border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line));
+    border-left: 4px solid var(--c);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c) 8%, var(--bg));
+    padding: 0.75rem 1rem 0.8rem;
+  }
+  .callout-tip { --c: var(--c-tip); }
+  .callout-important { --c: var(--c-important); }
+  .callout-warning { --c: var(--c-warning); }
+  .callout-danger { --c: var(--c-danger); }
+  .callout-finding { --c: var(--c-finding); }
+  .callout-title { font-weight: 600; color: var(--c); margin-bottom: 0.2rem; font-size: 0.95rem; }
+  .callout-body > :first-child { margin-top: 0.2rem; }
+  .callout-body > :last-child { margin-bottom: 0; }
+  .callout-body p { margin: 0.5rem 0; }
+
+  /* checklists (state is restored from localStorage by components/Prose.jsx) */
+  .prose ul.task-list { list-style: none; padding-left: 0; }
+  .prose li.task { position: relative; padding-left: 1.9rem; }
+  .prose li.task > input.task { position: absolute; left: 0; top: 0.32em; }
+  input.task {
+    appearance: none; -webkit-appearance: none; margin: 0; width: 1.15rem; height: 1.15rem; cursor: pointer;
+    border: 2px solid var(--muted); border-radius: 5px; background: transparent; display: grid; place-items: center;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  input.task:hover { border-color: var(--accent); }
+  input.task:checked { background: var(--accent); border-color: var(--accent); }
+  input.task:checked::after {
+    content: ''; width: 0.3rem; height: 0.55rem; border: solid var(--bg); border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+  li.task:has(> input.task:checked) { color: var(--muted); }
+}
